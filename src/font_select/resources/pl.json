@@ -1,0 +1,85 @@
+{
+  "pytania": {
+    "rodzaj-projektu": {
+      "tekst": "Jaki to rodzaj projektu?",
+      "opcje": {
+        "ksiazka": "Książka",
+        "infografika": "Infografika",
+        "gazeta": "Gazeta",
+        "zaproszenie": "Zaproszenie",
+        "logo": "Logo"
+      }
+    },
+    "pelne-watpliwosci": {
+      "tekst": "Czy masz całkowite wątpliwości?",
+      "opcje": {
+        "tak": "Tak",
+        "nie": "Nie"
+      }
+    },
+    "mistrz-uzytecznosci": {
+      "tekst": "Może mistrz użyteczności?",
+      "opcje": {
+        "tak": "Tak",
+        "nie": "Nie"
+      }
+    },
+    "kocha-garamonda": {
+      "tekst": "Wszyscy kochają Garamonda. A Ty?",
+      "opcje": {
+        "tak": "Tak",
+        "nie": "Nie"
+      }
+    },
+    "wieksze-oko": {
+      "tekst": "A może chciałbyś większe oko czcionki?",
+      "opcje": {
+        "tak": "Tak",
+        "nie": "Nie"
+      }
+    },
+    "chce-bezszeryfowa": {
+      "tekst": "Czyli chcesz bezszeryfową, tak?",
+      "opcje": {
+        "tak": "Tak",
+        "nie": "Nie"
+      }
+    },
+    "opinia-o-gillu": {
+      "tekst": "Co sądzisz o Ericu Gillu?",
+      "opcje": {
+        "dobrze": "Dobrze",
+        "zle": "Źle"
+      }
+    },
+    "formy-humanistyczne": {
+      "tekst": "Czy formy humanistyczne cieszą Twoje oko?",
+      "opcje": {
+        "tak": "Tak",
+        "nie": "Nie"
+      }
+    },
+    "ser": {
+      "tekst": "Pytanie o jedzenie: jaki ser?",
+      "opcje": {
+        "gouda": "Gouda",
+        "ementaler": "Ementaler"
+      }
+    }
+  },
+  "czcionki": {
+    "caslon": "Caslon",
+    "minion": "Minion",
+    "sabon": "Sabon",
+    "garamond": "Garamond",
+    "optima": "Optima",
+    "joanna": "Joanna",
+    "baskerville": "Baskerville",
+    "ff-scala": "FF Scala",
+    "syntax": "Syntax"
+  },
+  "interfejs": {
+    "brak-wyniku": "Brak rekomendacji.",
+    "wynik": "Polecana czcionka"
+  }
+}

@@ -1,0 +1,19 @@
+[project]
+name = "font-select"
+version = "0.1.0"
+description = "Projekt zaliczeniowy z CLIPS'a"
+readme = "README.md"
+authors = [
+    { name = "zakhildev", email = "piotr.blecharski02@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "clipspy>=1.0.6",
+]
+
+[project.scripts]
+font-select = "font_select:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
