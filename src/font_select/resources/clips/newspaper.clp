@@ -1,157 +1,157 @@
-;;; Gałąź "Newspaper" flowchartu (rodzaj-projektu gazeta): pytania i wnioski.
-;;; Ładowana z fonts.clp; korzysta z szablonu pytanie zdefiniowanego tam.
-;;; Trzy podgałęzie: krój tekstowy, nagłówkowy (display) i kombinacja obu.
-;;; Ścieżka kombinacja -> Spiekermann NIE -> Holandia NIE kończy się bez czcionki
+;;; Gałąź "Newspaper" flowchartu (project-kind newspaper): pytania i wnioski.
+;;; Ładowana z fonts.clp; korzysta z szablonu question zdefiniowanego tam.
+;;; Trzy podgałęzie: text face, display i combination.
+;;; Ścieżka combination -> Spiekermann NO -> Netherlands NO kończy się bez czcionki
 ;;; ("Get out of my flowchart!").
 
 ;;; ---------- Pytania ----------
 
-(defrule pytaj-rodzaj-kroju
-   (odpowiedz rodzaj-projektu gazeta)
-   (not (odpowiedz rodzaj-kroju ?))
-   (not (pytanie (id rodzaj-kroju)))
+(defrule ask-newspaper-face
+   (answer project-kind newspaper)
+   (not (answer newspaper-face ?))
+   (not (question (id newspaper-face)))
    =>
-   (assert (pytanie (id rodzaj-kroju) (typ jednokrotny)
-                     (opcje tekstowy naglowkowy kombinacja))))
+   (assert (question (id newspaper-face) (type single)
+                     (options text-face display combination))))
 
 ;;; --- Krój tekstowy ---
 
-(defrule pytaj-zarzucaja-nude
-   (odpowiedz rodzaj-kroju tekstowy)
-   (not (odpowiedz zarzucaja-nude ?))
-   (not (pytanie (id zarzucaja-nude)))
+(defrule ask-called-boring
+   (answer newspaper-face text-face)
+   (not (answer called-boring ?))
+   (not (question (id called-boring)))
    =>
-   (assert (pytanie (id zarzucaja-nude) (typ jednokrotny) (opcje tak nie))))
+   (assert (question (id called-boring) (type single) (options yes no))))
 
-(defrule pytaj-mocno-eksploatowana
-   (odpowiedz rodzaj-kroju tekstowy)
-   (odpowiedz zarzucaja-nude nie)
-   (not (odpowiedz mocno-eksploatowana ?))
-   (not (pytanie (id mocno-eksploatowana)))
+(defrule ask-heavily-used
+   (answer newspaper-face text-face)
+   (answer called-boring no)
+   (not (answer heavily-used ?))
+   (not (question (id heavily-used)))
    =>
-   (assert (pytanie (id mocno-eksploatowana) (typ jednokrotny) (opcje tak nie))))
+   (assert (question (id heavily-used) (type single) (options yes no))))
 
-(defrule pytaj-nagradzana
-   (odpowiedz mocno-eksploatowana nie)
-   (not (odpowiedz nagradzana ?))
-   (not (pytanie (id nagradzana)))
+(defrule ask-award-winning
+   (answer heavily-used no)
+   (not (answer award-winning ?))
+   (not (question (id award-winning)))
    =>
-   (assert (pytanie (id nagradzana) (typ jednokrotny) (opcje dobrze zle))))
+   (assert (question (id award-winning) (type single) (options good bad))))
 
 ;;; --- Krój nagłówkowy ---
 
-(defrule pytaj-tradycyjna
-   (odpowiedz rodzaj-kroju naglowkowy)
-   (not (odpowiedz tradycyjna ?))
-   (not (pytanie (id tradycyjna)))
+(defrule ask-like-it-traditional
+   (answer newspaper-face display)
+   (not (answer like-it-traditional ?))
+   (not (question (id like-it-traditional)))
    =>
-   (assert (pytanie (id tradycyjna) (typ jednokrotny) (opcje tak nie))))
+   (assert (question (id like-it-traditional) (type single) (options yes no))))
 
-(defrule pytaj-szwajcarska
-   (odpowiedz rodzaj-kroju naglowkowy)
-   (odpowiedz tradycyjna tak)
-   (not (odpowiedz szwajcarska ?))
-   (not (pytanie (id szwajcarska)))
+(defrule ask-okay-if-swiss
+   (answer newspaper-face display)
+   (answer like-it-traditional yes)
+   (not (answer okay-if-swiss ?))
+   (not (question (id okay-if-swiss)))
    =>
-   (assert (pytanie (id szwajcarska) (typ jednokrotny) (opcje tak nie))))
+   (assert (question (id okay-if-swiss) (type single) (options yes no))))
 
-(defrule pytaj-wiek
-   (odpowiedz tradycyjna tak)
-   (odpowiedz szwajcarska nie)
-   (not (odpowiedz wiek ?))
-   (not (pytanie (id wiek)))
+(defrule ask-question-of-age
+   (answer like-it-traditional yes)
+   (answer okay-if-swiss no)
+   (not (answer question-of-age ?))
+   (not (question (id question-of-age)))
    =>
-   (assert (pytanie (id wiek) (typ jednokrotny) (opcje nowa stara))))
+   (assert (question (id question-of-age) (type single) (options new old))))
 
-(defrule pytaj-nowoczesna-prosta
-   (odpowiedz rodzaj-kroju naglowkowy)
-   (odpowiedz tradycyjna nie)
-   (not (odpowiedz nowoczesna-prosta ?))
-   (not (pytanie (id nowoczesna-prosta)))
+(defrule ask-modern-yet-plainspoken
+   (answer newspaper-face display)
+   (answer like-it-traditional no)
+   (not (answer modern-yet-plainspoken ?))
+   (not (question (id modern-yet-plainspoken)))
    =>
-   (assert (pytanie (id nowoczesna-prosta) (typ jednokrotny) (opcje tak nie))))
+   (assert (question (id modern-yet-plainspoken) (type single) (options yes no))))
 
-(defrule pytaj-lata-dziewiecdziesiate
-   (odpowiedz tradycyjna nie)
-   (odpowiedz nowoczesna-prosta nie)
-   (not (odpowiedz lata-dziewiecdziesiate ?))
-   (not (pytanie (id lata-dziewiecdziesiate)))
+(defrule ask-live-in-the-nineties
+   (answer like-it-traditional no)
+   (answer modern-yet-plainspoken no)
+   (not (answer live-in-the-nineties ?))
+   (not (question (id live-in-the-nineties)))
    =>
-   (assert (pytanie (id lata-dziewiecdziesiate) (typ jednokrotny) (opcje tak nie))))
+   (assert (question (id live-in-the-nineties) (type single) (options yes no))))
 
 ;;; --- Kombinacja ---
 
-(defrule pytaj-spiekermann-ma-racje
-   (odpowiedz rodzaj-kroju kombinacja)
-   (not (odpowiedz spiekermann-ma-racje ?))
-   (not (pytanie (id spiekermann-ma-racje)))
+(defrule ask-spiekermann-mostly-right
+   (answer newspaper-face combination)
+   (not (answer spiekermann-mostly-right ?))
+   (not (question (id spiekermann-mostly-right)))
    =>
-   (assert (pytanie (id spiekermann-ma-racje) (typ jednokrotny) (opcje tak nie))))
+   (assert (question (id spiekermann-mostly-right) (type single) (options yes no))))
 
-(defrule pytaj-holandia-ladna
-   (odpowiedz rodzaj-kroju kombinacja)
-   (odpowiedz spiekermann-ma-racje nie)
-   (not (odpowiedz holandia-ladna ?))
-   (not (pytanie (id holandia-ladna)))
+(defrule ask-netherlands-nice
+   (answer newspaper-face combination)
+   (answer spiekermann-mostly-right no)
+   (not (answer netherlands-nice ?))
+   (not (question (id netherlands-nice)))
    =>
-   (assert (pytanie (id holandia-ladna) (typ jednokrotny) (opcje tak nie))))
+   (assert (question (id netherlands-nice) (type single) (options yes no))))
 
 ;;; Na flowcharcie to stwierdzenie ma tylko odpowiedź OK.
-(defrule pytaj-kolczaste-szeryfy
-   (odpowiedz spiekermann-ma-racje nie)
-   (odpowiedz holandia-ladna tak)
-   (not (odpowiedz kolczaste-szeryfy ?))
-   (not (pytanie (id kolczaste-szeryfy)))
+(defrule ask-spiky-serifs
+   (answer spiekermann-mostly-right no)
+   (answer netherlands-nice yes)
+   (not (answer spiky-serifs ?))
+   (not (question (id spiky-serifs)))
    =>
-   (assert (pytanie (id kolczaste-szeryfy) (typ jednokrotny) (opcje ok))))
+   (assert (question (id spiky-serifs) (type single) (options ok))))
 
 ;;; ---------- Rozwiązania (każda czcionka = wniosek reguły) ----------
 ;;; Helvetica i Arnhem mają kilka ścieżek: osobna reguła na każdą ścieżkę.
 
-(defrule wniosek-times
-   (odpowiedz rodzaj-kroju tekstowy) (odpowiedz zarzucaja-nude tak)
-   => (assert (czcionka times)))
+(defrule recommend-times
+   (answer newspaper-face text-face) (answer called-boring yes)
+   => (assert (typeface times)))
 
-(defrule wniosek-miller
-   (odpowiedz zarzucaja-nude nie) (odpowiedz mocno-eksploatowana tak)
-   => (assert (czcionka miller)))
+(defrule recommend-miller
+   (answer called-boring no) (answer heavily-used yes)
+   => (assert (typeface miller)))
 
-(defrule wniosek-proforma
-   (odpowiedz mocno-eksploatowana nie) (odpowiedz nagradzana dobrze)
-   => (assert (czcionka proforma)))
+(defrule recommend-proforma
+   (answer heavily-used no) (answer award-winning good)
+   => (assert (typeface proforma)))
 
-(defrule wniosek-arnhem-nagradzana
-   (odpowiedz mocno-eksploatowana nie) (odpowiedz nagradzana zle)
-   => (assert (czcionka arnhem)))
+(defrule recommend-arnhem-award-winning
+   (answer heavily-used no) (answer award-winning bad)
+   => (assert (typeface arnhem)))
 
-(defrule wniosek-helvetica-szwajcarska
-   (odpowiedz tradycyjna tak) (odpowiedz szwajcarska tak)
-   => (assert (czcionka helvetica)))
+(defrule recommend-helvetica-swiss
+   (answer like-it-traditional yes) (answer okay-if-swiss yes)
+   => (assert (typeface helvetica)))
 
-(defrule wniosek-interstate
-   (odpowiedz szwajcarska nie) (odpowiedz wiek nowa)
-   => (assert (czcionka interstate)))
+(defrule recommend-interstate
+   (answer okay-if-swiss no) (answer question-of-age new)
+   => (assert (typeface interstate)))
 
-(defrule wniosek-franklin-gothic
-   (odpowiedz szwajcarska nie) (odpowiedz wiek stara)
-   => (assert (czcionka franklin-gothic)))
+(defrule recommend-franklin-gothic
+   (answer okay-if-swiss no) (answer question-of-age old)
+   => (assert (typeface franklin-gothic)))
 
-(defrule wniosek-gotham
-   (odpowiedz tradycyjna nie) (odpowiedz nowoczesna-prosta tak)
-   => (assert (czcionka gotham)))
+(defrule recommend-gotham
+   (answer like-it-traditional no) (answer modern-yet-plainspoken yes)
+   => (assert (typeface gotham)))
 
-(defrule wniosek-helvetica-lata-dziewiecdziesiate
-   (odpowiedz nowoczesna-prosta nie) (odpowiedz lata-dziewiecdziesiate tak)
-   => (assert (czcionka helvetica)))
+(defrule recommend-helvetica-nineties
+   (answer modern-yet-plainspoken no) (answer live-in-the-nineties yes)
+   => (assert (typeface helvetica)))
 
-(defrule wniosek-ff-meta
-   (odpowiedz nowoczesna-prosta nie) (odpowiedz lata-dziewiecdziesiate nie)
-   => (assert (czcionka ff-meta)))
+(defrule recommend-ff-meta
+   (answer modern-yet-plainspoken no) (answer live-in-the-nineties no)
+   => (assert (typeface ff-meta)))
 
-(defrule wniosek-arnhem-spiekermann
-   (odpowiedz rodzaj-kroju kombinacja) (odpowiedz spiekermann-ma-racje tak)
-   => (assert (czcionka arnhem)))
+(defrule recommend-arnhem-spiekermann
+   (answer newspaper-face combination) (answer spiekermann-mostly-right yes)
+   => (assert (typeface arnhem)))
 
-(defrule wniosek-swift
-   (odpowiedz holandia-ladna tak) (odpowiedz kolczaste-szeryfy ok)
-   => (assert (czcionka swift)))
+(defrule recommend-swift
+   (answer netherlands-nice yes) (answer spiky-serifs ok)
+   => (assert (typeface swift)))

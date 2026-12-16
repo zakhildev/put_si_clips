@@ -1,52 +1,52 @@
-;;; Gałąź "Infographic" flowchartu (rodzaj-projektu infografika): pytania i wnioski.
-;;; Ładowana z fonts.clp; korzysta z szablonu pytanie zdefiniowanego tam.
+;;; Gałąź "Infographic" flowchartu (project-kind infographic): pytania i wnioski.
+;;; Ładowana z fonts.clp; korzysta z szablonu question zdefiniowanego tam.
 
 ;;; ---------- Pytania ----------
 
-(defrule pytaj-bardzo-waska
-   (odpowiedz rodzaj-projektu infografika)
-   (not (odpowiedz bardzo-waska ?))
-   (not (pytanie (id bardzo-waska)))
+(defrule ask-very-condensed
+   (answer project-kind infographic)
+   (not (answer very-condensed ?))
+   (not (question (id very-condensed)))
    =>
-   (assert (pytanie (id bardzo-waska) (typ jednokrotny) (opcje tak nie))))
+   (assert (question (id very-condensed) (type single) (options yes no))))
 
-(defrule pytaj-duzo-tabel
-   (odpowiedz rodzaj-projektu infografika)
-   (odpowiedz bardzo-waska nie)
-   (not (odpowiedz duzo-tabel ?))
-   (not (pytanie (id duzo-tabel)))
+(defrule ask-lot-of-tables
+   (answer project-kind infographic)
+   (answer very-condensed no)
+   (not (answer lot-of-tables ?))
+   (not (question (id lot-of-tables)))
    =>
-   (assert (pytanie (id duzo-tabel) (typ jednokrotny) (opcje tak nie))))
+   (assert (question (id lot-of-tables) (type single) (options yes no))))
 
-(defrule pytaj-plakal-na-terminatorze
-   (odpowiedz duzo-tabel nie)
-   (not (odpowiedz plakal-na-terminatorze ?))
-   (not (pytanie (id plakal-na-terminatorze)))
+(defrule ask-cried-watching-terminator
+   (answer lot-of-tables no)
+   (not (answer cried-watching-terminator ?))
+   (not (question (id cried-watching-terminator)))
    =>
-   (assert (pytanie (id plakal-na-terminatorze) (typ jednokrotny) (opcje tak nie))))
+   (assert (question (id cried-watching-terminator) (type single) (options yes no))))
 
-;;; Na flowcharcie to pytanie ma tylko odpowiedź TAK.
-(defrule pytaj-schemat-wyglada-goraco
-   (odpowiedz plakal-na-terminatorze nie)
-   (not (odpowiedz schemat-wyglada-goraco ?))
-   (not (pytanie (id schemat-wyglada-goraco)))
+;;; Na flowcharcie to pytanie ma tylko odpowiedź YES.
+(defrule ask-flowchart-looking-hot
+   (answer cried-watching-terminator no)
+   (not (answer flowchart-looking-hot ?))
+   (not (question (id flowchart-looking-hot)))
    =>
-   (assert (pytanie (id schemat-wyglada-goraco) (typ jednokrotny) (opcje tak))))
+   (assert (question (id flowchart-looking-hot) (type single) (options yes))))
 
 ;;; ---------- Rozwiązania (każda czcionka = wniosek reguły) ----------
 
-(defrule wniosek-univers
-   (odpowiedz rodzaj-projektu infografika) (odpowiedz bardzo-waska tak)
-   => (assert (czcionka univers)))
+(defrule recommend-univers
+   (answer project-kind infographic) (answer very-condensed yes)
+   => (assert (typeface univers)))
 
-(defrule wniosek-letter-gothic
-   (odpowiedz bardzo-waska nie) (odpowiedz duzo-tabel tak)
-   => (assert (czcionka letter-gothic)))
+(defrule recommend-letter-gothic
+   (answer very-condensed no) (answer lot-of-tables yes)
+   => (assert (typeface letter-gothic)))
 
-(defrule wniosek-ocr
-   (odpowiedz duzo-tabel nie) (odpowiedz plakal-na-terminatorze tak)
-   => (assert (czcionka ocr)))
+(defrule recommend-ocr
+   (answer lot-of-tables no) (answer cried-watching-terminator yes)
+   => (assert (typeface ocr)))
 
-(defrule wniosek-ff-din
-   (odpowiedz plakal-na-terminatorze nie) (odpowiedz schemat-wyglada-goraco tak)
-   => (assert (czcionka ff-din)))
+(defrule recommend-ff-din
+   (answer cried-watching-terminator no) (answer flowchart-looking-hot yes)
+   => (assert (typeface ff-din)))

@@ -1,29 +1,30 @@
 ;;; Baza wiedzy: wybór czcionki. Plik wsadowy: definiuje części wspólne
 ;;; i ładuje gałęzie flowchartu z osobnych plików.
-;;; Fakty dziedzinowe: (odpowiedz <temat> <wartość>), wnioski: (czcionka <nazwa>).
+;;; Fakty dziedzinowe: (answer <pytanie> <wartość>), wnioski: (typeface <nazwa>).
+;;; Nazwy pytań i odpowiedzi odpowiadają angielskim tekstom flowchartu.
 ;;; Pytania są generowane przez reguły, na podstawie wcześniejszych odpowiedzi.
 ;;; Uruchamiać przez (batch* "fonts.clp") z katalogu tego pliku,
 ;;; bo ścieżki w (load* ...) liczą się od bieżącego katalogu.
 
-(deftemplate pytanie
+(deftemplate question
    (slot id)
-   (slot typ (allowed-symbols jednokrotny wielokrotny))
-   (multislot opcje))
+   (slot type (allowed-symbols single multiple))
+   (multislot options))
 
 ;;; ---------- Pytania ----------
 
-(defrule pytanie-odpowiedziane
-   ?q <- (pytanie (id ?id))
-   (odpowiedz ?id ?)
+(defrule question-answered
+   ?q <- (question (id ?id))
+   (answer ?id ?)
    =>
    (retract ?q))
 
-(defrule pytaj-rodzaj-projektu
-   (not (odpowiedz rodzaj-projektu ?))
-   (not (pytanie (id rodzaj-projektu)))
+(defrule ask-project-kind
+   (not (answer project-kind ?))
+   (not (question (id project-kind)))
    =>
-   (assert (pytanie (id rodzaj-projektu) (typ jednokrotny)
-                     (opcje ksiazka infografika gazeta zaproszenie logo))))
+   (assert (question (id project-kind) (type single)
+                     (options book infographic newspaper invitation logo))))
 
 ;;; ---------- Gałęzie flowchartu ----------
 

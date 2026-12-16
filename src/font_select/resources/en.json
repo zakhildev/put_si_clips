@@ -1,0 +1,375 @@
+{
+  "questions": {
+    "project-kind": {
+      "text": "Start out by choosing the kind of project that you'll need your typeface for.",
+      "options": {
+        "book": "Book",
+        "infographic": "Infographic",
+        "newspaper": "Newspaper",
+        "invitation": "Invitation",
+        "logo": "Logo"
+      }
+    },
+    "completely-in-doubt": {
+      "text": "Are you completely in doubt?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "champion-in-usability": {
+      "text": "A champion in usability, perhaps?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "everybody-loves-garamond": {
+      "text": "Everybody loves Garamond.",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "larger-eye": {
+      "text": "But perhaps one would want a larger eye?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "want-sans-serif": {
+      "text": "So you want a sans serif, is that the case?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "opinion-of-eric-gill": {
+      "text": "What is your opinion of Eric Gill?",
+      "options": {
+        "good": "Good",
+        "bad": "Bad"
+      }
+    },
+    "humanistic-forms": {
+      "text": "Humanistic forms please your eye?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "question-of-food": {
+      "text": "Okay, to a question of food.",
+      "options": {
+        "gouda": "Gouda",
+        "emmental": "Emmental"
+      }
+    },
+    "very-condensed": {
+      "text": "We all like something very condensed, yes?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "lot-of-tables": {
+      "text": "Got a lot of tables, have you?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "cried-watching-terminator": {
+      "text": "You cried when watching Terminator.",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "flowchart-looking-hot": {
+      "text": "I must say that this flowchart is looking hot.",
+      "options": {
+        "yes": "Yes"
+      }
+    },
+    "newspaper-face": {
+      "text": "Text face, display or a combination?",
+      "options": {
+        "text-face": "Text face",
+        "display": "Display",
+        "combination": "Combination"
+      }
+    },
+    "called-boring": {
+      "text": "Do people call you boring from time to time?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "heavily-used": {
+      "text": "How about something heavily used?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "award-winning": {
+      "text": "How about something award winning?",
+      "options": {
+        "good": "Good",
+        "bad": "Bad"
+      }
+    },
+    "like-it-traditional": {
+      "text": "Do you like it traditional?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "okay-if-swiss": {
+      "text": "It's okay with you if it's Swiss?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "question-of-age": {
+      "text": "Okay, to a question of age.",
+      "options": {
+        "new": "New",
+        "old": "Old"
+      }
+    },
+    "modern-yet-plainspoken": {
+      "text": "Something modern, yet plainspoken.",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "live-in-the-nineties": {
+      "text": "Not afraid to be asked if you live in the nineties?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "spiekermann-mostly-right": {
+      "text": "Think Mr. Spiekermann is mostly right?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "netherlands-nice": {
+      "text": "The Netherlands is nice, right?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "spiky-serifs": {
+      "text": "Mmm. Spiky serifs are nice.",
+      "options": {
+        "ok": "OK"
+      }
+    },
+    "something-handwritten": {
+      "text": "Like something handwritten, do you?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "something-calligraphic": {
+      "text": "Something calligraphic, maybe?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "something-fancy": {
+      "text": "How about something a bit fancy?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "hairlines": {
+      "text": "Thin hairlines or thinner hairlines?",
+      "options": {
+        "thin-hairlines": "Thin hairlines",
+        "thinner-hairlines": "Thinner hairlines"
+      }
+    },
+    "readability": {
+      "text": "Readability?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "something-fun": {
+      "text": "Something fun, then?",
+      "options": {
+        "yes": "Yes"
+      }
+    },
+    "are-you-alone": {
+      "text": "Are you alone?",
+      "options": {
+        "yes": "Yes"
+      }
+    },
+    "logo-style": {
+      "text": "A sans serif or a serif?",
+      "options": {
+        "sans-serif": "A sans serif, maybe?",
+        "serif": "Or perhaps a serif?"
+      }
+    },
+    "like-geometrics": {
+      "text": "You like geometrics?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "like-futura": {
+      "text": "Do you like Futura?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "neo-grotesk": {
+      "text": "A neo-grotesk perhaps?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "science-fiction-movies": {
+      "text": "If I say “science fiction movies are my favourite”",
+      "options": {
+        "good": "Good",
+        "bad": "Bad"
+      }
+    },
+    "something-humanistic": {
+      "text": "Something humanistic, then?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "look-of-adobe": {
+      "text": "Do you like the look of Adobe?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "something-classic": {
+      "text": "How about something classic?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "only-decorative": {
+      "text": "Then we only have something decorative.",
+      "options": {
+        "ok": "OK"
+      }
+    },
+    "semi-sans-semi-serif": {
+      "text": "How do the words semi-sans, semi-serif sound?",
+      "options": {
+        "good": "Good",
+        "bad": "Bad"
+      }
+    },
+    "got-serifs-got-sans": {
+      "text": "Something new, got serifs, got sans?",
+      "options": {
+        "good": "Good",
+        "bad": "Bad"
+      }
+    },
+    "italian-restaurant": {
+      "text": "Is it an Italian restaurant?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "office-correspondence": {
+      "text": "Got a whole bunch of office correspondence?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "classic-waiting": {
+      "text": "Here we have a classic waiting for you.",
+      "options": {
+        "ok": "OK"
+      }
+    }
+  },
+  "typefaces": {
+    "caslon": "Caslon",
+    "minion": "Minion",
+    "sabon": "Sabon",
+    "garamond": "Garamond",
+    "optima": "Optima",
+    "joanna": "Joanna",
+    "baskerville": "Baskerville",
+    "ff-scala": "FF Scala",
+    "syntax": "Syntax",
+    "univers": "Univers",
+    "letter-gothic": "Letter Gothic",
+    "ocr": "OCR",
+    "ff-din": "FF DIN",
+    "times": "Times",
+    "miller": "Miller",
+    "proforma": "Proforma",
+    "arnhem": "Arnhem",
+    "helvetica": "Helvetica",
+    "interstate": "Interstate",
+    "franklin-gothic": "Franklin Gothic",
+    "gotham": "Gotham",
+    "ff-meta": "FF Meta",
+    "swift": "Swift",
+    "zapfino": "Zapfino",
+    "ff-erikrighthand": "FF Erikrighthand",
+    "bodoni": "Bodoni",
+    "walbaum": "Walbaum",
+    "didot": "Didot",
+    "comic-sans": "Comic Sans",
+    "futura": "Futura",
+    "metro": "Metro",
+    "eurostile": "Eurostile",
+    "myriad": "Myriad",
+    "frutiger": "Frutiger",
+    "akzidenz-grotesk": "Akzidenz Grotesk",
+    "peignot": "Peignot",
+    "rotis": "Rotis",
+    "fedra": "Fedra",
+    "lexicon": "Lexicon",
+    "palatino": "Palatino"
+  },
+  "interface": {
+    "no-result": "No recommendation.",
+    "result": "Recommended typeface",
+    "title": "So you need a typeface",
+    "back": "Back",
+    "start-over": "Start over",
+    "next": "Next",
+    "sample": "The quick brown fox jumps over the lazy dog 0123456789"
+  }
+}

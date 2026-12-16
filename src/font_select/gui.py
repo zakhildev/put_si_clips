@@ -1,7 +1,7 @@
 """Interfejs okienkowy (tkinter).
 
 Nie zawiera wiedzy dziedzinowej: pytania, ich typ i dopuszczalne odpowiedzi
-przychodzą z CLIPS-a (Engine), a teksty do wyświetlenia z resources/pl.json.
+przychodzą z CLIPS-a (Engine), a teksty do wyświetlenia z resources/en.json.
 """
 import json
 import tkinter as tk
@@ -10,7 +10,7 @@ from pathlib import Path
 
 from .engine import Engine
 
-RES_PATH = Path(__file__).parent / "resources" / "pl.json"
+RES_PATH = Path(__file__).parent / "resources" / "en.json"
 
 # Paleta: ciepły papier, biała karta, prawie czarny tusz
 BG = "#F3F0E9"
@@ -55,9 +55,9 @@ class App:
   def __init__(self, root: tk.Tk):
     self.root = root
     res = json.loads(RES_PATH.read_text("utf-8"))
-    self.questions = res["pytania"]
-    self.font_names = res["czcionki"]
-    self.ui = res["interfejs"]
+    self.questions = res["questions"]
+    self.font_names = res["typefaces"]
+    self.ui = res["interface"]
     self.history: list[tuple[str, list[str]]] = []  # (id pytania, wybrane odpowiedzi)
     self.engine: Engine
     self.key_actions: list = []
@@ -71,12 +71,12 @@ class App:
     self.f_result = tkfont.Font(family=family, size=34)
     self.ui_family = family
 
-    root.title(self.ui["tytul"])
+    root.title(self.ui["title"])
     root.configure(bg=BG)
     scale = root.winfo_fpixels("1i") / 96
     root.minsize(int(600 * scale), int(400 * scale))
 
-    tk.Label(root, text=self.ui["tytul"].upper(), font=self.f_kicker, bg=BG, fg=MUTED
+    tk.Label(root, text=self.ui["title"].upper(), font=self.f_kicker, bg=BG, fg=MUTED
              ).pack(anchor="w", padx=32, pady=(22, 10))
 
     self.card = tk.Frame(root, bg=CARD, highlightthickness=1, highlightbackground=BORDER)
@@ -87,9 +87,9 @@ class App:
     footer = tk.Frame(root, bg=BG)
     footer.pack(fill="x", padx=32, pady=(12, 20))
     tk.Label(footer, text=" ", font=self.f_link, bg=BG).pack(side="left")  # stała wysokość stopki
-    self.back_link = self._link(footer, "← " + self.ui["wstecz"], self.back)
+    self.back_link = self._link(footer, "← " + self.ui["back"], self.back)
     self.back_link.pack(side="left")
-    self.restart_link = self._link(footer, self.ui["od-nowa"], self.restart)
+    self.restart_link = self._link(footer, self.ui["start-over"], self.restart)
 
     root.bind("<Key>", self._on_key)
     root.bind("<Escape>", lambda _: self.back())
@@ -148,15 +148,15 @@ class App:
 
   def _show_question(self, qid: str, qtype: str, options: list[str]) -> None:
     meta = self.questions.get(qid, {})
-    labels = meta.get("opcje", {})
-    text = tk.Label(self.body, text=meta.get("tekst", qid), font=self.f_question, bg=CARD,
+    labels = meta.get("options", {})
+    text = tk.Label(self.body, text=meta.get("text", qid), font=self.f_question, bg=CARD,
                     fg=INK, justify="left", anchor="w")
     text.pack(fill="x", anchor="w")
     self.body.bind("<Configure>", lambda e: text.configure(wraplength=e.width))
 
     options_box = tk.Frame(self.body, bg=CARD)
     options_box.pack(anchor="w", pady=(28, 0))
-    multi = qtype == "wielokrotny"
+    multi = qtype == "multiple"
     chips: dict[str, Chip] = {}
 
     def on_click(opt: str):
@@ -176,7 +176,7 @@ class App:
 
     if multi:
       confirm = lambda: self.choose(qid, [o for o in options if chips[o].selected])
-      Chip(self.body, self.ui["dalej"], confirm, self.f_chip, primary=True).pack(anchor="w", pady=(8, 0))
+      Chip(self.body, self.ui["next"], confirm, self.f_chip, primary=True).pack(anchor="w", pady=(8, 0))
       self.root.bind("<Return>", lambda _: confirm())
     else:
       self.root.unbind("<Return>")
@@ -184,10 +184,10 @@ class App:
   def _show_result(self, fonts: list[str]) -> None:
     self.root.unbind("<Return>")
     if not fonts:
-      tk.Label(self.body, text=self.ui["brak-wyniku"], font=self.f_question, bg=CARD, fg=INK,
+      tk.Label(self.body, text=self.ui["no-result"], font=self.f_question, bg=CARD, fg=INK,
                anchor="w").pack(fill="x")
     else:
-      tk.Label(self.body, text=self.ui["wynik"].upper(), font=self.f_kicker, bg=CARD, fg=MUTED,
+      tk.Label(self.body, text=self.ui["result"].upper(), font=self.f_kicker, bg=CARD, fg=MUTED,
                anchor="w").pack(fill="x")
       for font_id in fonts:
         name = self.font_names.get(font_id, font_id)
@@ -195,9 +195,9 @@ class App:
         face = tkfont.Font(family=family or self.ui_family, size=self.f_result.cget("size"))
         tk.Label(self.body, text=name, font=face, bg=CARD, fg=INK, anchor="w").pack(fill="x", pady=(6, 0))
         if family:  # krój jest w systemie: pokaż próbkę tekstu w tym kroju
-          tk.Label(self.body, text=self.ui["probka"], font=(family, 14), bg=CARD, fg=MUTED,
+          tk.Label(self.body, text=self.ui["sample"], font=(family, 14), bg=CARD, fg=MUTED,
                    anchor="w").pack(fill="x")
-    Chip(self.body, self.ui["od-nowa"], self.restart, self.f_chip, primary=True
+    Chip(self.body, self.ui["start-over"], self.restart, self.f_chip, primary=True
          ).pack(anchor="w", pady=(28, 0))
     self.key_actions = [self.restart]
 
@@ -226,7 +226,7 @@ class App:
 def main() -> None:
   try:  # ostre czcionki na ekranach z skalowaniem (Windows)
     import ctypes
-    ctypes.windll.shcore.SetProcessDpiAwareness(1)
+    ctypes.windll.shcore.SetProcessDpiAwareness(1) # type: ignore
   except (AttributeError, OSError):
     pass
   root = tk.Tk()

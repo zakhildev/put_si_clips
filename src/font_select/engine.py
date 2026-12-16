@@ -35,8 +35,8 @@ class Engine:
     """Uruchamia wnioskowanie; zwraca oczekujące pytanie (id, type, options) lub None."""
     self.env.run()
     q = self.env.eval(
-      "(do-for-fact ((?q pytanie)) TRUE"
-      " (create$ ?q:id ?q:typ (length$ ?q:opcje) (expand$ ?q:opcje)))"
+      "(do-for-fact ((?q question)) TRUE"
+      " (create$ ?q:id ?q:type (length$ ?q:options) (expand$ ?q:options)))"
     )
     if not isinstance(q, tuple):
       return None
@@ -44,9 +44,9 @@ class Engine:
     return qid, qtype, options[: int(n)]
 
   def answer(self, question_id: str, value: str) -> None:
-    self.env.assert_string(f"(odpowiedz {question_id} {value})")
+    self.env.assert_string(f"(answer {question_id} {value})")
 
   def fonts(self) -> list[str]:
     self.env.run()
-    out = self.env.eval("(find-all-facts ((?f czcionka)) TRUE)")
+    out = self.env.eval("(find-all-facts ((?f typeface)) TRUE)")
     return [str(f[0]) for f in out] # type: ignore

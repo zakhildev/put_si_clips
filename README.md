@@ -51,6 +51,6 @@ Buduje je GitHub Actions (`.github/workflows/build.yml`, PyInstaller 6.22.3): ka
 - `src/font_select/resources/clips/fonts.clp`: baza wiedzy, plik wsadowy CLIPS: części wspólne i ładowanie gałęzi
 - `src/font_select/resources/clips/book.clp`, `infographic.clp`, `newspaper.clp`, `invitation.clp`, `logo.clp`: gałęzie flowchartu (reguły pytań i reguły-wnioski)
 - `src/font_select/engine.py`: sterowanie wnioskowaniem (bez wiedzy dziedzinowej)
-- `src/font_select/gui.py`: interfejs okienkowy w tkinterze; pytania i opcje bierze z CLIPS-a, teksty z `pl.json`
+- `src/font_select/gui.py`: interfejs okienkowy w tkinterze; pytania i opcje bierze z CLIPS-a, teksty z `en.json`
 - `src/font_select/__init__.py`: interfejs tekstowy (`font-select-cli`)
-- `src/font_select/resources/pl.json`: teksty pytań, opcji i nazw czcionek (klucze symboliczne zgodne z CLIPS)
+- `src/font_select/resources/en.json`: teksty pytań, opcji i nazw czcionek w oryginalnym, angielskim brzmieniu z flowchartu (klucze symboliczne zgodne z CLIPS)

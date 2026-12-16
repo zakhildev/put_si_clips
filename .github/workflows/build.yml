@@ -39,7 +39,7 @@ jobs:
           python -m pip install --no-deps .
 
       # _cffi_backend: clipspy woła CLIPS przez cffi, a PyInstaller sam tego modułu nie wykrywa.
-      # Zasoby (pliki .clp i pl.json) muszą trafić do pliku, bo silnik ładuje je z dysku.
+      # Zasoby (pliki .clp i en.json) muszą trafić do pliku, bo silnik ładuje je z dysku.
       - name: Budowanie PyInstallerem
         run: >
           pyinstaller --onefile --windowed --name ${{ matrix.name }}

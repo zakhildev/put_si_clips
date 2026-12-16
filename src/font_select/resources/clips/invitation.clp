@@ -1,88 +1,88 @@
-;;; Gałąź "Invitation" flowchartu (rodzaj-projektu zaproszenie): pytania i wnioski.
-;;; Ładowana z fonts.clp; korzysta z szablonu pytanie zdefiniowanego tam.
+;;; Gałąź "Invitation" flowchartu (project-kind invitation): pytania i wnioski.
+;;; Ładowana z fonts.clp; korzysta z szablonu question zdefiniowanego tam.
 
 ;;; ---------- Pytania ----------
 
-(defrule pytaj-odreczne
-   (odpowiedz rodzaj-projektu zaproszenie)
-   (not (odpowiedz odreczne ?))
-   (not (pytanie (id odreczne)))
+(defrule ask-something-handwritten
+   (answer project-kind invitation)
+   (not (answer something-handwritten ?))
+   (not (question (id something-handwritten)))
    =>
-   (assert (pytanie (id odreczne) (typ jednokrotny) (opcje tak nie))))
+   (assert (question (id something-handwritten) (type single) (options yes no))))
 
-(defrule pytaj-kaligraficzne
-   (odpowiedz rodzaj-projektu zaproszenie)
-   (odpowiedz odreczne tak)
-   (not (odpowiedz kaligraficzne ?))
-   (not (pytanie (id kaligraficzne)))
+(defrule ask-something-calligraphic
+   (answer project-kind invitation)
+   (answer something-handwritten yes)
+   (not (answer something-calligraphic ?))
+   (not (question (id something-calligraphic)))
    =>
-   (assert (pytanie (id kaligraficzne) (typ jednokrotny) (opcje tak nie))))
+   (assert (question (id something-calligraphic) (type single) (options yes no))))
 
-(defrule pytaj-wymyslne
-   (odpowiedz rodzaj-projektu zaproszenie)
-   (odpowiedz odreczne nie)
-   (not (odpowiedz wymyslne ?))
-   (not (pytanie (id wymyslne)))
+(defrule ask-something-fancy
+   (answer project-kind invitation)
+   (answer something-handwritten no)
+   (not (answer something-fancy ?))
+   (not (question (id something-fancy)))
    =>
-   (assert (pytanie (id wymyslne) (typ jednokrotny) (opcje tak nie))))
+   (assert (question (id something-fancy) (type single) (options yes no))))
 
-(defrule pytaj-kreski-wloskowe
-   (odpowiedz odreczne nie)
-   (odpowiedz wymyslne tak)
-   (not (odpowiedz kreski-wloskowe ?))
-   (not (pytanie (id kreski-wloskowe)))
+(defrule ask-hairlines
+   (answer something-handwritten no)
+   (answer something-fancy yes)
+   (not (answer hairlines ?))
+   (not (question (id hairlines)))
    =>
-   (assert (pytanie (id kreski-wloskowe) (typ jednokrotny) (opcje cienkie ciensze))))
+   (assert (question (id hairlines) (type single) (options thin-hairlines thinner-hairlines))))
 
-(defrule pytaj-czytelnosc
-   (odpowiedz wymyslne tak)
-   (odpowiedz kreski-wloskowe ciensze)
-   (not (odpowiedz czytelnosc ?))
-   (not (pytanie (id czytelnosc)))
+(defrule ask-readability
+   (answer something-fancy yes)
+   (answer hairlines thinner-hairlines)
+   (not (answer readability ?))
+   (not (question (id readability)))
    =>
-   (assert (pytanie (id czytelnosc) (typ jednokrotny) (opcje tak nie))))
+   (assert (question (id readability) (type single) (options yes no))))
 
 ;;; Na flowcharcie "Something fun, then?" nie ma odpowiedzi, a "Are you alone?"
-;;; ma tylko TAK: oba pytania mają jedną opcję.
-(defrule pytaj-cos-zabawnego
-   (odpowiedz odreczne nie)
-   (odpowiedz wymyslne nie)
-   (not (odpowiedz cos-zabawnego ?))
-   (not (pytanie (id cos-zabawnego)))
+;;; ma tylko YES: oba pytania mają jedną opcję.
+(defrule ask-something-fun
+   (answer something-handwritten no)
+   (answer something-fancy no)
+   (not (answer something-fun ?))
+   (not (question (id something-fun)))
    =>
-   (assert (pytanie (id cos-zabawnego) (typ jednokrotny) (opcje tak))))
+   (assert (question (id something-fun) (type single) (options yes))))
 
-(defrule pytaj-jestes-sam
-   (odpowiedz wymyslne nie)
-   (odpowiedz cos-zabawnego tak)
-   (not (odpowiedz jestes-sam ?))
-   (not (pytanie (id jestes-sam)))
+(defrule ask-are-you-alone
+   (answer something-fancy no)
+   (answer something-fun yes)
+   (not (answer are-you-alone ?))
+   (not (question (id are-you-alone)))
    =>
-   (assert (pytanie (id jestes-sam) (typ jednokrotny) (opcje tak))))
+   (assert (question (id are-you-alone) (type single) (options yes))))
 
 ;;; ---------- Rozwiązania (każda czcionka = wniosek reguły) ----------
-;;; Bodoni ma też ścieżkę w gałęzi Logo (wniosek-bodoni-wloska-restauracja).
+;;; Bodoni ma też ścieżkę w gałęzi Logo (recommend-bodoni-italian-restaurant).
 
-(defrule wniosek-zapfino
-   (odpowiedz odreczne tak) (odpowiedz kaligraficzne tak)
-   => (assert (czcionka zapfino)))
+(defrule recommend-zapfino
+   (answer something-handwritten yes) (answer something-calligraphic yes)
+   => (assert (typeface zapfino)))
 
-(defrule wniosek-ff-erikrighthand
-   (odpowiedz odreczne tak) (odpowiedz kaligraficzne nie)
-   => (assert (czcionka ff-erikrighthand)))
+(defrule recommend-ff-erikrighthand
+   (answer something-handwritten yes) (answer something-calligraphic no)
+   => (assert (typeface ff-erikrighthand)))
 
-(defrule wniosek-bodoni-kreski-wloskowe
-   (odpowiedz wymyslne tak) (odpowiedz kreski-wloskowe cienkie)
-   => (assert (czcionka bodoni)))
+(defrule recommend-bodoni-thin-hairlines
+   (answer something-fancy yes) (answer hairlines thin-hairlines)
+   => (assert (typeface bodoni)))
 
-(defrule wniosek-walbaum
-   (odpowiedz kreski-wloskowe ciensze) (odpowiedz czytelnosc tak)
-   => (assert (czcionka walbaum)))
+(defrule recommend-walbaum
+   (answer hairlines thinner-hairlines) (answer readability yes)
+   => (assert (typeface walbaum)))
 
-(defrule wniosek-didot
-   (odpowiedz kreski-wloskowe ciensze) (odpowiedz czytelnosc nie)
-   => (assert (czcionka didot)))
+(defrule recommend-didot
+   (answer hairlines thinner-hairlines) (answer readability no)
+   => (assert (typeface didot)))
 
-(defrule wniosek-comic-sans
-   (odpowiedz cos-zabawnego tak) (odpowiedz jestes-sam tak)
-   => (assert (czcionka comic-sans)))
+(defrule recommend-comic-sans
+   (answer something-fun yes) (answer are-you-alone yes)
+   => (assert (typeface comic-sans)))

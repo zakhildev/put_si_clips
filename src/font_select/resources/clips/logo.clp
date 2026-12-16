@@ -1,175 +1,175 @@
-;;; Gałąź "Logo" flowchartu (rodzaj-projektu logo): pytania i wnioski.
-;;; Ładowana z fonts.clp; korzysta z szablonu pytanie zdefiniowanego tam.
-;;; Dwie podgałęzie: pismo bezszeryfowe i szeryfowe.
+;;; Gałąź "Logo" flowchartu (project-kind logo): pytania i wnioski.
+;;; Ładowana z fonts.clp; korzysta z szablonu question zdefiniowanego tam.
+;;; Dwie podgałęzie: sans serif i serif.
 
 ;;; ---------- Pytania ----------
 
-(defrule pytaj-rodzaj-pisma
-   (odpowiedz rodzaj-projektu logo)
-   (not (odpowiedz rodzaj-pisma ?))
-   (not (pytanie (id rodzaj-pisma)))
+(defrule ask-logo-style
+   (answer project-kind logo)
+   (not (answer logo-style ?))
+   (not (question (id logo-style)))
    =>
-   (assert (pytanie (id rodzaj-pisma) (typ jednokrotny) (opcje bezszeryfowe szeryfowe))))
+   (assert (question (id logo-style) (type single) (options sans-serif serif))))
 
 ;;; --- Bezszeryfowe ---
 
-(defrule pytaj-geometryczne
-   (odpowiedz rodzaj-pisma bezszeryfowe)
-   (not (odpowiedz geometryczne ?))
-   (not (pytanie (id geometryczne)))
+(defrule ask-like-geometrics
+   (answer logo-style sans-serif)
+   (not (answer like-geometrics ?))
+   (not (question (id like-geometrics)))
    =>
-   (assert (pytanie (id geometryczne) (typ jednokrotny) (opcje tak nie))))
+   (assert (question (id like-geometrics) (type single) (options yes no))))
 
-(defrule pytaj-lubi-future
-   (odpowiedz rodzaj-pisma bezszeryfowe)
-   (odpowiedz geometryczne tak)
-   (not (odpowiedz lubi-future ?))
-   (not (pytanie (id lubi-future)))
+(defrule ask-like-futura
+   (answer logo-style sans-serif)
+   (answer like-geometrics yes)
+   (not (answer like-futura ?))
+   (not (question (id like-futura)))
    =>
-   (assert (pytanie (id lubi-future) (typ jednokrotny) (opcje tak nie))))
+   (assert (question (id like-futura) (type single) (options yes no))))
 
-(defrule pytaj-neogroteska
-   (odpowiedz rodzaj-pisma bezszeryfowe)
-   (odpowiedz geometryczne nie)
-   (not (odpowiedz neogroteska ?))
-   (not (pytanie (id neogroteska)))
+(defrule ask-neo-grotesk
+   (answer logo-style sans-serif)
+   (answer like-geometrics no)
+   (not (answer neo-grotesk ?))
+   (not (question (id neo-grotesk)))
    =>
-   (assert (pytanie (id neogroteska) (typ jednokrotny) (opcje tak nie))))
+   (assert (question (id neo-grotesk) (type single) (options yes no))))
 
-(defrule pytaj-filmy-science-fiction
-   (odpowiedz geometryczne nie)
-   (odpowiedz neogroteska tak)
-   (not (odpowiedz filmy-science-fiction ?))
-   (not (pytanie (id filmy-science-fiction)))
+(defrule ask-science-fiction-movies
+   (answer like-geometrics no)
+   (answer neo-grotesk yes)
+   (not (answer science-fiction-movies ?))
+   (not (question (id science-fiction-movies)))
    =>
-   (assert (pytanie (id filmy-science-fiction) (typ jednokrotny) (opcje dobrze zle))))
+   (assert (question (id science-fiction-movies) (type single) (options good bad))))
 
-(defrule pytaj-cos-humanistycznego
-   (odpowiedz geometryczne nie)
-   (odpowiedz neogroteska nie)
-   (not (odpowiedz cos-humanistycznego ?))
-   (not (pytanie (id cos-humanistycznego)))
+(defrule ask-something-humanistic
+   (answer like-geometrics no)
+   (answer neo-grotesk no)
+   (not (answer something-humanistic ?))
+   (not (question (id something-humanistic)))
    =>
-   (assert (pytanie (id cos-humanistycznego) (typ jednokrotny) (opcje tak nie))))
+   (assert (question (id something-humanistic) (type single) (options yes no))))
 
-(defrule pytaj-wyglad-adobe
-   (odpowiedz neogroteska nie)
-   (odpowiedz cos-humanistycznego tak)
-   (not (odpowiedz wyglad-adobe ?))
-   (not (pytanie (id wyglad-adobe)))
+(defrule ask-look-of-adobe
+   (answer neo-grotesk no)
+   (answer something-humanistic yes)
+   (not (answer look-of-adobe ?))
+   (not (question (id look-of-adobe)))
    =>
-   (assert (pytanie (id wyglad-adobe) (typ jednokrotny) (opcje tak nie))))
+   (assert (question (id look-of-adobe) (type single) (options yes no))))
 
-(defrule pytaj-cos-klasycznego
-   (odpowiedz neogroteska nie)
-   (odpowiedz cos-humanistycznego nie)
-   (not (odpowiedz cos-klasycznego ?))
-   (not (pytanie (id cos-klasycznego)))
+(defrule ask-something-classic
+   (answer neo-grotesk no)
+   (answer something-humanistic no)
+   (not (answer something-classic ?))
+   (not (question (id something-classic)))
    =>
-   (assert (pytanie (id cos-klasycznego) (typ jednokrotny) (opcje tak nie))))
+   (assert (question (id something-classic) (type single) (options yes no))))
 
 ;;; Na flowcharcie to stwierdzenie ma tylko odpowiedź OK.
-(defrule pytaj-tylko-dekoracyjne
-   (odpowiedz cos-humanistycznego nie)
-   (odpowiedz cos-klasycznego nie)
-   (not (odpowiedz tylko-dekoracyjne ?))
-   (not (pytanie (id tylko-dekoracyjne)))
+(defrule ask-only-decorative
+   (answer something-humanistic no)
+   (answer something-classic no)
+   (not (answer only-decorative ?))
+   (not (question (id only-decorative)))
    =>
-   (assert (pytanie (id tylko-dekoracyjne) (typ jednokrotny) (opcje ok))))
+   (assert (question (id only-decorative) (type single) (options ok))))
 
 ;;; --- Szeryfowe ---
 
-(defrule pytaj-pol-szeryfowe
-   (odpowiedz rodzaj-pisma szeryfowe)
-   (not (odpowiedz pol-szeryfowe ?))
-   (not (pytanie (id pol-szeryfowe)))
+(defrule ask-semi-sans-semi-serif
+   (answer logo-style serif)
+   (not (answer semi-sans-semi-serif ?))
+   (not (question (id semi-sans-semi-serif)))
    =>
-   (assert (pytanie (id pol-szeryfowe) (typ jednokrotny) (opcje dobrze zle))))
+   (assert (question (id semi-sans-semi-serif) (type single) (options good bad))))
 
-(defrule pytaj-nowa-z-szeryfami-i-bez
-   (odpowiedz rodzaj-pisma szeryfowe)
-   (odpowiedz pol-szeryfowe zle)
-   (not (odpowiedz nowa-z-szeryfami-i-bez ?))
-   (not (pytanie (id nowa-z-szeryfami-i-bez)))
+(defrule ask-got-serifs-got-sans
+   (answer logo-style serif)
+   (answer semi-sans-semi-serif bad)
+   (not (answer got-serifs-got-sans ?))
+   (not (question (id got-serifs-got-sans)))
    =>
-   (assert (pytanie (id nowa-z-szeryfami-i-bez) (typ jednokrotny) (opcje dobrze zle))))
+   (assert (question (id got-serifs-got-sans) (type single) (options good bad))))
 
-(defrule pytaj-wloska-restauracja
-   (odpowiedz pol-szeryfowe zle)
-   (odpowiedz nowa-z-szeryfami-i-bez zle)
-   (not (odpowiedz wloska-restauracja ?))
-   (not (pytanie (id wloska-restauracja)))
+(defrule ask-italian-restaurant
+   (answer semi-sans-semi-serif bad)
+   (answer got-serifs-got-sans bad)
+   (not (answer italian-restaurant ?))
+   (not (question (id italian-restaurant)))
    =>
-   (assert (pytanie (id wloska-restauracja) (typ jednokrotny) (opcje tak nie))))
+   (assert (question (id italian-restaurant) (type single) (options yes no))))
 
-(defrule pytaj-korespondencja-biurowa
-   (odpowiedz nowa-z-szeryfami-i-bez zle)
-   (odpowiedz wloska-restauracja nie)
-   (not (odpowiedz korespondencja-biurowa ?))
-   (not (pytanie (id korespondencja-biurowa)))
+(defrule ask-office-correspondence
+   (answer got-serifs-got-sans bad)
+   (answer italian-restaurant no)
+   (not (answer office-correspondence ?))
+   (not (question (id office-correspondence)))
    =>
-   (assert (pytanie (id korespondencja-biurowa) (typ jednokrotny) (opcje tak nie))))
+   (assert (question (id office-correspondence) (type single) (options yes no))))
 
 ;;; Na flowcharcie to stwierdzenie ma tylko odpowiedź OK.
-(defrule pytaj-klasyk-czeka
-   (odpowiedz wloska-restauracja nie)
-   (odpowiedz korespondencja-biurowa nie)
-   (not (odpowiedz klasyk-czeka ?))
-   (not (pytanie (id klasyk-czeka)))
+(defrule ask-classic-waiting
+   (answer italian-restaurant no)
+   (answer office-correspondence no)
+   (not (answer classic-waiting ?))
+   (not (question (id classic-waiting)))
    =>
-   (assert (pytanie (id klasyk-czeka) (typ jednokrotny) (opcje ok))))
+   (assert (question (id classic-waiting) (type single) (options ok))))
 
 ;;; ---------- Rozwiązania (każda czcionka = wniosek reguły) ----------
 ;;; Helvetica i Bodoni mają też ścieżki w innych gałęziach: osobna reguła na każdą ścieżkę.
 
-(defrule wniosek-futura
-   (odpowiedz geometryczne tak) (odpowiedz lubi-future tak)
-   => (assert (czcionka futura)))
+(defrule recommend-futura
+   (answer like-geometrics yes) (answer like-futura yes)
+   => (assert (typeface futura)))
 
-(defrule wniosek-metro
-   (odpowiedz geometryczne tak) (odpowiedz lubi-future nie)
-   => (assert (czcionka metro)))
+(defrule recommend-metro
+   (answer like-geometrics yes) (answer like-futura no)
+   => (assert (typeface metro)))
 
-(defrule wniosek-eurostile
-   (odpowiedz neogroteska tak) (odpowiedz filmy-science-fiction dobrze)
-   => (assert (czcionka eurostile)))
+(defrule recommend-eurostile
+   (answer neo-grotesk yes) (answer science-fiction-movies good)
+   => (assert (typeface eurostile)))
 
-(defrule wniosek-helvetica-science-fiction
-   (odpowiedz neogroteska tak) (odpowiedz filmy-science-fiction zle)
-   => (assert (czcionka helvetica)))
+(defrule recommend-helvetica-science-fiction
+   (answer neo-grotesk yes) (answer science-fiction-movies bad)
+   => (assert (typeface helvetica)))
 
-(defrule wniosek-myriad
-   (odpowiedz cos-humanistycznego tak) (odpowiedz wyglad-adobe tak)
-   => (assert (czcionka myriad)))
+(defrule recommend-myriad
+   (answer something-humanistic yes) (answer look-of-adobe yes)
+   => (assert (typeface myriad)))
 
-(defrule wniosek-frutiger
-   (odpowiedz cos-humanistycznego tak) (odpowiedz wyglad-adobe nie)
-   => (assert (czcionka frutiger)))
+(defrule recommend-frutiger
+   (answer something-humanistic yes) (answer look-of-adobe no)
+   => (assert (typeface frutiger)))
 
-(defrule wniosek-akzidenz-grotesk
-   (odpowiedz cos-humanistycznego nie) (odpowiedz cos-klasycznego tak)
-   => (assert (czcionka akzidenz-grotesk)))
+(defrule recommend-akzidenz-grotesk
+   (answer something-humanistic no) (answer something-classic yes)
+   => (assert (typeface akzidenz-grotesk)))
 
-(defrule wniosek-peignot
-   (odpowiedz cos-klasycznego nie) (odpowiedz tylko-dekoracyjne ok)
-   => (assert (czcionka peignot)))
+(defrule recommend-peignot
+   (answer something-classic no) (answer only-decorative ok)
+   => (assert (typeface peignot)))
 
-(defrule wniosek-rotis
-   (odpowiedz rodzaj-pisma szeryfowe) (odpowiedz pol-szeryfowe dobrze)
-   => (assert (czcionka rotis)))
+(defrule recommend-rotis
+   (answer logo-style serif) (answer semi-sans-semi-serif good)
+   => (assert (typeface rotis)))
 
-(defrule wniosek-fedra
-   (odpowiedz pol-szeryfowe zle) (odpowiedz nowa-z-szeryfami-i-bez dobrze)
-   => (assert (czcionka fedra)))
+(defrule recommend-fedra
+   (answer semi-sans-semi-serif bad) (answer got-serifs-got-sans good)
+   => (assert (typeface fedra)))
 
-(defrule wniosek-bodoni-wloska-restauracja
-   (odpowiedz nowa-z-szeryfami-i-bez zle) (odpowiedz wloska-restauracja tak)
-   => (assert (czcionka bodoni)))
+(defrule recommend-bodoni-italian-restaurant
+   (answer got-serifs-got-sans bad) (answer italian-restaurant yes)
+   => (assert (typeface bodoni)))
 
-(defrule wniosek-lexicon
-   (odpowiedz wloska-restauracja nie) (odpowiedz korespondencja-biurowa tak)
-   => (assert (czcionka lexicon)))
+(defrule recommend-lexicon
+   (answer italian-restaurant no) (answer office-correspondence yes)
+   => (assert (typeface lexicon)))
 
-(defrule wniosek-palatino
-   (odpowiedz korespondencja-biurowa nie) (odpowiedz klasyk-czeka ok)
-   => (assert (czcionka palatino)))
+(defrule recommend-palatino
+   (answer office-correspondence no) (answer classic-waiting ok)
+   => (assert (typeface palatino)))
