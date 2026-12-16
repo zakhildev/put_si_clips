@@ -1,26 +1,7 @@
-;;; Baza wiedzy: wybór czcionki (PoC: gałąź "ksiazka").
-;;; Fakty dziedzinowe: (odpowiedz <temat> <wartość>), wnioski: (czcionka <nazwa>).
-;;; Pytania są generowane przez reguły, na podstawie wcześniejszych odpowiedzi.
-
-(deftemplate pytanie
-   (slot id)
-   (slot typ (allowed-symbols jednokrotny wielokrotny))
-   (multislot opcje))
+;;; Gałąź "Book" flowchartu (rodzaj-projektu ksiazka): pytania i wnioski.
+;;; Ładowana z fonts.clp; korzysta z szablonu pytanie zdefiniowanego tam.
 
 ;;; ---------- Pytania ----------
-
-(defrule pytanie-odpowiedziane
-   ?q <- (pytanie (id ?id))
-   (odpowiedz ?id ?)
-   =>
-   (retract ?q))
-
-(defrule pytaj-rodzaj-projektu
-   (not (odpowiedz rodzaj-projektu ?))
-   (not (pytanie (id rodzaj-projektu)))
-   =>
-   (assert (pytanie (id rodzaj-projektu) (typ jednokrotny)
-                     (opcje ksiazka infografika gazeta zaproszenie logo))))
 
 (defrule pytaj-pelne-watpliwosci
    (odpowiedz rodzaj-projektu ksiazka)

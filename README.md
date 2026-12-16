@@ -34,7 +34,8 @@ Na Ubuntu/Debianie `python3 -m venv` wymaga pakietu `python3-venv`. Na Windowsie
 
 ## Struktura
 
-- `src/font_select/fonts.clp`: baza wiedzy (fakty, reguły pytań, reguły-wnioski)
+- `src/font_select/resources/clips/fonts.clp`: baza wiedzy, plik wsadowy CLIPS: części wspólne i ładowanie gałęzi
+- `src/font_select/resources/clips/book.clp`, `infographic.clp`, `newspaper.clp`, `invitation.clp`, `logo.clp`: gałęzie flowchartu (reguły pytań i reguły-wnioski)
 - `src/font_select/engine.py`: sterowanie wnioskowaniem (bez wiedzy dziedzinowej)
 - `src/font_select/resources/pl.json`: teksty pytań, opcji i nazw czcionek (klucze symboliczne zgodne z CLIPS)
 - `scripts/sprawdz_wymagania.py`: automatyczna kontrola zgodności z wymaganiami
