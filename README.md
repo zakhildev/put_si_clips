@@ -11,18 +11,19 @@ System ekspercki w CLIPS wybierający czcionkę na podstawie dialogu z użytkown
 
 - Python 3.14.4
 - clipspy 1.0.6 (wbudowany CLIPS 6.4.2)
+- Tcl/Tk 8.6.17 (tkinter, biblioteka standardowa Pythona; na Ubuntu z pakietu `python3-tk`)
 - menedżer pakietów: uv 0.13.15 (alternatywnie pip)
 
 ## Uruchomienie
 
-Przez uv:
+Przez uv (Linux, macOS i Windows, polecenia te same w każdej powłoce):
 
 ```bash
 uv sync
 uv run font-select
 ```
 
-Przez pip (wersje pakietów z `requirements.txt`):
+Przez pip (wersje pakietów z `requirements.txt`), Linux i macOS:
 
 ```bash
 python3 -m venv .venv
@@ -30,7 +31,25 @@ python3 -m venv .venv
 .venv/bin/font-select
 ```
 
-Na Ubuntu/Debianie `python3 -m venv` wymaga pakietu `python3-venv`, a okienko (tkinter) pakietu `python3-tk`. Na Windowsie zamiast `.venv/bin/` użyj `.venv\Scripts\`.
+Na Ubuntu/Debianie `python3 -m venv` wymaga pakietu `python3-venv`, a okienko (tkinter) pakietu `python3-tk`.
+
+Przez pip na Windowsie, w wierszu poleceń (cmd):
+
+```bat
+py -3.14 -m venv .venv
+.venv\Scripts\pip install -r requirements.txt -e .
+.venv\Scripts\font-select
+```
+
+W PowerShellu:
+
+```powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\pip install -r requirements.txt -e .
+.\.venv\Scripts\font-select
+```
+
+`py` to launcher instalowany razem z Pythonem z python.org; jeśli go nie ma, użyj `python`. Instalator z python.org zawiera paczkę tkinter, o ile nie odznaczysz opcji „tcl/tk and IDLE”.
 
 `font-select` otwiera okienko (tkinter). Wersja tekstowa w terminalu: `font-select-cli`.
 
