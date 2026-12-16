@@ -44,4 +44,3 @@ Obsługa okienka: kliknij odpowiedź albo wciśnij jej numer (1–9). Esc lub Ba
 - `src/font_select/gui.py`: interfejs okienkowy w tkinterze; pytania i opcje bierze z CLIPS-a, teksty z `pl.json`
 - `src/font_select/__init__.py`: interfejs tekstowy (`font-select-cli`)
 - `src/font_select/resources/pl.json`: teksty pytań, opcji i nazw czcionek (klucze symboliczne zgodne z CLIPS)
-- `scripts/sprawdz_wymagania.py`: automatyczna kontrola zgodności z wymaganiami
