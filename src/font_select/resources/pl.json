@@ -365,6 +365,11 @@
   },
   "interfejs": {
     "brak-wyniku": "Brak rekomendacji.",
-    "wynik": "Polecana czcionka"
+    "wynik": "Polecana czcionka",
+    "tytul": "So you need a typeface",
+    "wstecz": "Wstecz",
+    "od-nowa": "Zacznij od nowa",
+    "dalej": "Dalej",
+    "probka": "Zażółć gęślą jaźń 0123456789"
   }
 }
