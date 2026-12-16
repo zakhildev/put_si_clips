@@ -5,7 +5,7 @@ System ekspercki w CLIPS wybierający czcionkę na podstawie dialogu z użytkown
 ## Autorzy
 
 - Piotr Blecharski 164306
-- Wiktor Pawlak 164XXX
+- Wiktor Pawlak 164001
 
 ## Wersje narzędzi
 
