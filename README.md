@@ -36,6 +36,16 @@ Na Ubuntu/Debianie `python3 -m venv` wymaga pakietu `python3-venv`, a okienko (t
 
 Obsługa okienka: kliknij odpowiedź albo wciśnij jej numer (1–9). Esc lub Backspace cofa o jedno pytanie.
 
+## Wersja wykonywalna
+
+Gotowe pliki są w zakładce **Releases** repozytorium; nie wymagają instalacji Pythona:
+
+- `font-select-windows.exe`: Windows x64
+- `font-select-linux`: Linux x86_64 (po pobraniu: `chmod +x font-select-linux`)
+- `font_select-*.whl`: paczka dla dowolnego systemu z Pythonem 3.14 (`pip install font_select-*.whl`, potem `font-select`)
+
+Buduje je GitHub Actions (`.github/workflows/build.yml`, PyInstaller 6.22.3): każdy push na `master` tworzy nowy release, a push na inny branch zapisuje pliki tylko jako artefakty przebiegu workflow.
+
 ## Struktura
 
 - `src/font_select/resources/clips/fonts.clp`: baza wiedzy, plik wsadowy CLIPS: części wspólne i ładowanie gałęzi
@@ -44,4 +54,3 @@ Obsługa okienka: kliknij odpowiedź albo wciśnij jej numer (1–9). Esc lub Ba
 - `src/font_select/gui.py`: interfejs okienkowy w tkinterze; pytania i opcje bierze z CLIPS-a, teksty z `pl.json`
 - `src/font_select/__init__.py`: interfejs tekstowy (`font-select-cli`)
 - `src/font_select/resources/pl.json`: teksty pytań, opcji i nazw czcionek (klucze symboliczne zgodne z CLIPS)
-- `scripts/sprawdz_wymagania.py`: automatyczna kontrola zgodności z wymaganiami
